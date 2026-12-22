@@ -6,3 +6,6 @@ __pycache__/
 *.tfstate
 *.tfstate.backup
 *.tfvars
+
+instance/
+*.db
