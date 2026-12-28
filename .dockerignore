@@ -1,0 +1,11 @@
+.git
+.venv
+__pycache__
+instance
+*.db
+tests
+docs
+terraform
+ansible
+helm
+monitoring
