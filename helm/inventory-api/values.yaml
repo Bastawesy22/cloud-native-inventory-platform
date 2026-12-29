@@ -1,0 +1,24 @@
+replicaCount: 3
+
+image:
+  repository: inventory-api
+  tag: local
+  pullPolicy: Never
+
+service:
+  port: 80
+
+resources:
+  requests:
+    cpu: 100m
+    memory: 128Mi
+  limits:
+    cpu: 500m
+    memory: 512Mi
+
+postgres:
+  image: postgres:16-alpine
+  database: inventory
+  username: inventory
+  existingSecret: postgres-secret
+  storage: 1Gi
