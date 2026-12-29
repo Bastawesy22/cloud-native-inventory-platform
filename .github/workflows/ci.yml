@@ -53,6 +53,6 @@ jobs:
         uses: actions/checkout@v4
 
       - name: Lint and render Helm chart
-          run: |
-            helm lint helm/inventory-api
-            helm template inventory helm/inventory-api > /dev/null
+        run: |
+          helm lint helm/inventory-api
+          helm template inventory helm/inventory-api > /dev/null
