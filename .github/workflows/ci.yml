@@ -54,5 +54,5 @@ jobs:
 
       - name: Lint and render Helm chart
           run: |
-          helm lint helm/inventory-api
-          helm template inventory helm/inventory-api > /dev/null
+            helm lint helm/inventory-api
+            helm template inventory helm/inventory-api > /dev/null
