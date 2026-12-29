@@ -47,12 +47,12 @@ jobs:
           ignore-unfixed: true
           exit-code: "1"
   helm:
-  runs-on: ubuntu-latest
-  steps:
-    - name: Check out code
-      uses: actions/checkout@v4
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out code
+        uses: actions/checkout@v4
 
-    - name: Lint and render Helm chart
-      run: |
-        helm lint helm/inventory-api
-        helm template inventory helm/inventory-api > /dev/null
+      - name: Lint and render Helm chart
+          run: |
+          helm lint helm/inventory-api
+          helm template inventory helm/inventory-api > /dev/null
