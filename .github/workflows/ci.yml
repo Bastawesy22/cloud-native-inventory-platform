@@ -56,3 +56,40 @@ jobs:
         run: |
           helm lint helm/inventory-api
           helm template inventory helm/inventory-api > /dev/null
+
+  deploy:
+    needs: [test, docker, helm]
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - name: Check out code
+        uses: actions/checkout@v4
+
+      - name: Log in to Azure
+        uses: azure/login@v2
+        with:
+          client-id: ${{ vars.AZURE_CLIENT_ID }}
+          tenant-id: ${{ vars.AZURE_TENANT_ID }}
+          subscription-id: ${{ vars.AZURE_SUBSCRIPTION_ID }}
+
+      - name: Build and push image to ACR
+        run: |
+          az acr login --name acrinventorybastawesy22
+          docker build -t acrinventorybastawesy22.azurecr.io/inventory-api:${{ github.sha }} .
+          docker push acrinventorybastawesy22.azurecr.io/inventory-api:${{ github.sha }}
+
+      - name: Deploy to AKS with Helm
+        run: |
+          az aks get-credentials --resource-group rg-inventory-dev --name aks-inventory
+          helm upgrade --install inventory helm/inventory-api -n inventory \
+            --set replicaCount=1 \
+            --set image.repository=acrinventorybastawesy22.azurecr.io/inventory-api \
+            --set image.tag=${{ github.sha }} \
+            --set image.pullPolicy=IfNotPresent \
+            --wait
+          helm upgrade inventory helm/inventory-api -n inventory \
+            --reuse-values --set replicaCount=3 --wait
+          kubectl get pods -n inventory
