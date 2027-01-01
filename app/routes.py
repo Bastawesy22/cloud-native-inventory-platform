@@ -8,7 +8,7 @@ bp = Blueprint("main", __name__)
 
 @bp.get("/")
 def index():
-    return "<h1>Inventory API</h1><p>Status: running</p>"
+    return "<h1>Inventory API</h1><p>Status: running</p><p>Version: 1.1.0</p>"
 
 
 @bp.get("/health")
